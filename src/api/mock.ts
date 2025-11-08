@@ -42,3 +42,11 @@ export const sliderData:sliderItem[] = [
     icon: "expenses.png"
   },
 ]
+
+export const servicesCheckboxData = [
+  { name: "خدمات سئو", value: "seo" },
+  { name: "طراحی وب سایت", value: "web_design" },
+  { name: "اتوماسیون و بازاریابی", value: "automation_marketing" },
+  { name: "کمپین‌های بازاریابی و تبلیغاتی", value: "marketing_campaigns" },
+  { name: "خدمات تولید محتوا", value: "content_creation" },
+]

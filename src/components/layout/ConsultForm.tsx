@@ -1,5 +1,8 @@
 import { Mail, Phone, User } from "lucide-react"
 import { Input } from "../ui/input"
+import { servicesCheckboxData } from "@/api/mock"
+import { Checkbox } from "../ui/checkbox"
+import CheckBubble from "../ui/check-bubble"
 
 const ConsultForm = () => {
   return (
@@ -9,7 +12,7 @@ const ConsultForm = () => {
 
       <form className="bg-card text-card-foreground border-border border-1 p-10 m-10 rounded ">
 
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3 mb-10">
           <label className="space-y-2">
             <p>
               نام و نام خانوادگی خود را وارد کنید
@@ -28,6 +31,18 @@ const ConsultForm = () => {
             </p>
             <Input placeholder="مثلا091212345678" icon={<Phone className="text-primary w-full"/>}/>
           </label>
+        </div>
+
+        <div>
+          <p className="mb-5">نوع سرویس(های) مورد نظر خود را انتخاب کنید. </p>
+          <div className="flex gap-2">
+            {servicesCheckboxData.map(s =>
+              <CheckBubble key={s.value} value={s.value}
+                className="basis-1/5"
+              >
+                {s.name}
+              </CheckBubble>)}
+          </div>
         </div>
 
       </form>
