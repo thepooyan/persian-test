@@ -14,7 +14,7 @@ const Slider = () => {
       </div>
       <div className="px-10">
         <Swiper
-          spaceBetween={50}
+          spaceBetween={10}
           slidesPerView={4}
           autoplay
         >
