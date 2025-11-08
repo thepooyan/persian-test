@@ -6,13 +6,13 @@ interface p {
   children: string
   className?: string
 }
-const CheckBubble = ({value, children, className}:p) => {
+const CheckBubble = ({value, children, className, ...rest}:p) => {
   return (
     <label className={cn(
       "bg-linear-to-r from-muted to-background border-1 border-border w-max p-2 rounded-lg inline-flex gap-3 items-center cursor-pointer",
       className
     )}>
-      <Checkbox value={value}/>
+      <Checkbox value={value} {...rest}/>
       {children}
     </label>
   )

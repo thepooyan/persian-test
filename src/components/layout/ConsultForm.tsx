@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils"
 import { useForm } from "react-hook-form"
 import z from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
+import CheckBubble from "../ui/check-bubble"
 
 const formSchema = z.object({
   name: z.string().nonempty({message: "لطفا نام خود را وارد کنید"}),
@@ -75,8 +76,9 @@ const ConsultForm = () => {
           <p>نوع سرویس(های) مورد نظر خود را انتخاب کنید. </p>
           <div className="flex gap-2">
             {servicesCheckboxData.map(s => <>
-              {s.name}
-              <input type="checkbox" value={s.value} placeholder={s.name} key={s.value} {...register("services")}/>
+              <CheckBubble value={s.value} key={s.value} {...register("services")}>
+                {s.name}
+              </CheckBubble>
             </>)}
           </div>
           {errors.services && <Error>{errors.services.message}</Error>}
