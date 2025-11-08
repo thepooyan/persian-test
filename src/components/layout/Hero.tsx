@@ -6,7 +6,7 @@ const Hero = () => {
   return (
     <div className="flex container mx-auto items-center">
       <div className="space-y-2">
-        <h1 className="text-xl font-bold">
+        <h1 className="text-2xl font-bold">
 کمپین‌های بازاریابی و تبلیغاتی
         </h1>
         <p className="text-justify">
