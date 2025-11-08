@@ -2,10 +2,9 @@
 import { Mail, Phone, User } from "lucide-react"
 import { Input } from "../ui/input"
 import { servicesCheckboxData } from "@/api/mock"
-import CheckBubble from "../ui/check-bubble"
 import { Textarea } from "../ui/textarea"
 import { Button } from "../ui/button"
-import { ReactNode, useState } from "react"
+import { ReactNode, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { useForm } from "react-hook-form"
 import z from "zod"
@@ -16,7 +15,7 @@ const formSchema = z.object({
   email: z.email({message: "ایمیل صحیح نمیباشد"}),
   phone: z.string().length(11, {message: "شماره تلفن صحیح نمیباشد"})
   .regex(/^09(\d)+$/, {message: "شماره تلفن صحیح نمیباشد"}),
-  services: z.string(),
+  services: z.array(z.string()).min(1, {message: "لطفا حداقل یک مورد را انتخاب کنید"}),
   moreInfo: z.string()
 })
 
@@ -28,11 +27,13 @@ const ConsultForm = () => {
   = useForm<inputs>({resolver: zodResolver(formSchema)})
 
   const [loading, setLoading] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null)
 
   const onSubmit  = async (data: inputs) => {
     setLoading(true)
     await new Promise(res => setTimeout(res, 1000))
     alert(JSON.stringify(data))
+    formRef.current?.reset()
     setLoading(false)
   }
 
@@ -43,6 +44,7 @@ const ConsultForm = () => {
 
       <form className="bg-card text-card-foreground border-border border-1 p-10 m-10 rounded "
         onSubmit={handleSubmit(onSubmit)}
+        ref={formRef}
       >
 
         <FormSection className="grid grid-cols-3 gap-3">
@@ -72,13 +74,12 @@ const ConsultForm = () => {
         <FormSection>
           <p>نوع سرویس(های) مورد نظر خود را انتخاب کنید. </p>
           <div className="flex gap-2">
-            {servicesCheckboxData.map(s =>
-              <CheckBubble key={s.value} value={s.value}
-                className="basis-1/5"
-              >
-                {s.name}
-              </CheckBubble>)}
+            {servicesCheckboxData.map(s => <>
+              {s.name}
+              <input type="checkbox" value={s.value} placeholder={s.name} key={s.value} {...register("services")}/>
+            </>)}
           </div>
+          {errors.services && <Error>{errors.services.message}</Error>}
         </FormSection>
 
         <FormSection>
@@ -88,7 +89,7 @@ const ConsultForm = () => {
             {errors.moreInfo && <Error>{errors.moreInfo.message}</Error>}
         </FormSection>
 
-        <Button variant="secondary" className="px-30 rounded-xl mx-auto flex" loading={true}>
+        <Button variant="secondary" className="px-30 rounded-xl mx-auto flex" loading={loading}>
           ثبت درخواست
         </Button>
       </form>
