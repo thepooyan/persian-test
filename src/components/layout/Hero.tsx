@@ -1,0 +1,29 @@
+import Image from "next/image"
+import { Button } from "../ui/button"
+import Link from "next/link"
+
+const Hero = () => {
+  return (
+    <div className="flex container mx-auto items-center">
+      <div className="space-y-2">
+        <h1 className="text-xl font-bold">
+کمپین‌های بازاریابی و تبلیغاتی
+        </h1>
+        <p className="text-justify">
+آیا به دنبال راهی مطمئن برای دیده شدن برندتان هستید؟ مشاوره رایگان ما به شما کمک می‌کند تا مسیر موفقیت را پیدا کنید. همین حالا قدم اول را بردارید!
+        </p>
+        <p className="text-muted-foreground">
+          جهت دریافت مشاوره رایگان با شماره‌ی زیر تماس بگیرید
+        </p>
+        <Button asChild>
+          <Link href="/GetConsult">
+            دریافت مشاوره
+          </Link>
+        </Button>
+      </div>
+      <Image src="/images/Hero.png" alt="abstract laptop" width={690} height={428}/>
+    </div>
+  )
+}
+
+export default Hero
