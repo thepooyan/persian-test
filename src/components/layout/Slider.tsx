@@ -6,7 +6,7 @@ import "swiper/css"
 
 const Slider = () => {
   return (
-    <div className="relative pt-30">
+    <div className="relative pt-30 mb-30">
       <div className="absolute w-full h-60 top-0 text-primary-foreground text-center font-bold pt-10
         text-xl bg-linear-to-t from-primary to-[#43217C]
         ">
