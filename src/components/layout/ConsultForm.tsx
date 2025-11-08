@@ -88,7 +88,7 @@ const ConsultForm = () => {
             {errors.moreInfo && <Error>{errors.moreInfo.message}</Error>}
         </FormSection>
 
-        <Button variant="secondary" className="px-30 rounded-xl mx-auto block">
+        <Button variant="secondary" className="px-30 rounded-xl mx-auto flex" loading={true}>
           ثبت درخواست
         </Button>
       </form>
