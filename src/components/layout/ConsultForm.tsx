@@ -11,11 +11,11 @@ import { useForm } from "react-hook-form"
 import z from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-
 const formSchema = z.object({
   name: z.string().nonempty({message: "لطفا نام خود را وارد کنید"}),
   email: z.email({message: "ایمیل صحیح نمیباشد"}),
-  phone: z.string(),
+  phone: z.string().length(11, {message: "شماره تلفن صحیح نمیباشد"})
+  .regex(/^09(\d)+$/, {message: "شماره تلفن صحیح نمیباشد"}),
   services: z.string(),
   moreInfo: z.string()
 })
