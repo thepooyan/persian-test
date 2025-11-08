@@ -4,7 +4,7 @@ import { AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordi
 
 const Faq = () => {
   return (
-    <div className="flex gap-5 container mx-auto mb-50 items-center">
+    <div className="flex gap-5 max-w-3xl mx-auto mb-50 items-center">
       <div className="basis-1/2">
         <h3 className="text-xl font-bold">
           FAQ
