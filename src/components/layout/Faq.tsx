@@ -4,8 +4,8 @@ import { AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordi
 
 const Faq = () => {
   return (
-    <div className="flex">
-      <div>
+    <div className="flex gap-5 container mx-auto mb-50 items-center">
+      <div className="basis-1/2">
         <h3 className="text-xl font-bold">
           FAQ
           <br/>
@@ -18,6 +18,7 @@ const Faq = () => {
       <Accordion
         type="single"
         collapsible
+        className="basis-1/2"
       >
         {accordionData.map((a,i) => 
           <AccordionItem value={i.toString()} key={i}>
