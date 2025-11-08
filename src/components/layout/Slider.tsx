@@ -6,11 +6,13 @@ import "swiper/css"
 
 const Slider = () => {
   return (
-    <div className="relative pt-40">
-      <div className="absolute bg-primary w-full h-60 top-0 text-primary-foreground text-center font-bold pt-10">
+    <div className="relative pt-30">
+      <div className="absolute w-full h-60 top-0 text-primary-foreground text-center font-bold pt-10
+        text-xl bg-linear-to-t from-primary to-[#43217C]
+        ">
         موانع رایج در دریافت خدمات تولید محتوا برای کسب‌وکارها
       </div>
-      <div className="p-10">
+      <div className="px-10">
         <Swiper
           spaceBetween={50}
           slidesPerView={4}
