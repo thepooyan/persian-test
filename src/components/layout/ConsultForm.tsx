@@ -1,13 +1,24 @@
+"use client"
 import { Mail, Phone, User } from "lucide-react"
 import { Input } from "../ui/input"
 import { servicesCheckboxData } from "@/api/mock"
 import CheckBubble from "../ui/check-bubble"
 import { Textarea } from "../ui/textarea"
 import { Button } from "../ui/button"
-import { ReactNode } from "react"
+import { ReactNode, useState } from "react"
 import { cn } from "@/lib/utils"
 
 const ConsultForm = () => {
+
+  const [formData, setFormData] = useState({})
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async () => {
+    setLoading(true)
+    await new Promise(res => setTimeout(res, 3000))
+    setLoading(false)
+  }
+
   return (
     <div>
       <h3 className="text-center text-xl font-bold mb-5">فرم دریافت مشاوره</h3>
