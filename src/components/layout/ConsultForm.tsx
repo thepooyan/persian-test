@@ -4,7 +4,7 @@ import { Input } from "../ui/input"
 import { servicesCheckboxData } from "@/api/mock"
 import { Textarea } from "../ui/textarea"
 import { Button } from "../ui/button"
-import { ReactNode, useRef, useState } from "react"
+import { Fragment, ReactNode, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { useForm } from "react-hook-form"
 import z from "zod"
@@ -75,11 +75,11 @@ const ConsultForm = () => {
         <FormSection>
           <p>نوع سرویس(های) مورد نظر خود را انتخاب کنید. </p>
           <div className="flex gap-2">
-            {servicesCheckboxData.map(s => <>
-              <CheckBubble value={s.value} key={s.value} {...register("services")}>
+            {servicesCheckboxData.map(s => <Fragment key={s.value}>
+              <CheckBubble value={s.value} {...register("services")}>
                 {s.name}
               </CheckBubble>
-            </>)}
+            </Fragment>)}
           </div>
           {errors.services && <Error>{errors.services.message}</Error>}
         </FormSection>
