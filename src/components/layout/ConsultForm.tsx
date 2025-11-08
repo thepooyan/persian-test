@@ -7,19 +7,26 @@ import { Textarea } from "../ui/textarea"
 import { Button } from "../ui/button"
 import { ReactNode, useState } from "react"
 import { cn } from "@/lib/utils"
-import { SubmitHandler, useForm } from "react-hook-form"
+import { useForm } from "react-hook-form"
+import z from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
 
-type inputs = {
-  name: string,
-  email: string,
-  phone: string,
-  services: string[],
-  moreInfo: string
-}
+
+const formSchema = z.object({
+  name: z.string().nonempty({message: "لطفا نام خود را وارد کنید"}),
+  email: z.email({message: "ایمیل صحیح نمیباشد"}),
+  phone: z.string(),
+  services: z.string(),
+  moreInfo: z.string()
+})
+
+type inputs = z.infer<typeof formSchema>
 
 const ConsultForm = () => {
 
-  const {register, handleSubmit} = useForm<inputs>()
+  const {register, handleSubmit, formState: {errors}}
+  = useForm<inputs>({resolver: zodResolver(formSchema)})
+
   const [loading, setLoading] = useState(false);
 
   const onSubmit  = async (data: inputs) => {
@@ -44,18 +51,21 @@ const ConsultForm = () => {
               نام و نام خانوادگی خود را وارد کنید
             </p>
             <Input placeholder="نام و نام خانوادگی" icon={<User className="text-primary w-full"/>} {...register("name")}/>
+            {errors.name && <Error>{errors.name.message}</Error>}
           </label>
           <label className="space-y-2">
             <p>
               آدرس ایمیل خود را وارد کنید
             </p>
             <Input placeholder="مثلا email@mail.com" icon={<Mail className="text-primary w-full"/>} {...register("email")}/>
+            {errors.email && <Error>{errors.email.message}</Error>}
           </label>
           <label className="space-y-2">
             <p>
               شماره تماس خود را وارد کنید
             </p>
             <Input placeholder="مثلا091212345678" icon={<Phone className="text-primary w-full"/>} {...register("phone")}/>
+            {errors.phone && <Error>{errors.phone.message}</Error>}
           </label>
         </FormSection>
 
@@ -75,6 +85,7 @@ const ConsultForm = () => {
           <p>در مورد درخواست خود برای ما بنویسید.</p>
           <Textarea placeholder="توضیحات (اختیاری)" className="bg-linear-to-r from-muted to-background border-border border-1 min-h-40"
             {...register("moreInfo")}/>
+            {errors.moreInfo && <Error>{errors.moreInfo.message}</Error>}
         </FormSection>
 
         <Button variant="secondary" className="px-30 rounded-xl mx-auto block">
@@ -89,6 +100,12 @@ const FormSection = ({children, className}:{children: ReactNode, className?: str
   return <div className={cn("mb-10 space-y-5", className)}>
     {children}
   </div>
+}
+
+const Error = ({children}:{children: ReactNode}) => {
+  return <span className="text-sm text-destructive font-bold">
+    {children}
+  </span>
 }
 
 export default ConsultForm
