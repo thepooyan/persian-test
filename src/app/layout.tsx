@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
 import "./globals.css";
+import { iranSansFont } from "@/font/iranSans";
 
-
-const vazir = Vazirmatn({
-  subsets: ["arabic"],
-});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -20,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="fa">
       <body
-        className={`${vazir.className} antialiased`}
+        className={`${iranSansFont.className} antialiased`}
       >
         {children}
       </body>
