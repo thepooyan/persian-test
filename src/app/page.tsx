@@ -8,8 +8,10 @@ const page = () => {
     <>
       <Hero/>
       <Slider/>
-      <ConsultForm/>
-      <Faq/>
+      <div className="p-5">
+        <ConsultForm/>
+        <Faq/>
+      </div>
     </>
   )
 }
