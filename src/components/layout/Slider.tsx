@@ -4,6 +4,8 @@ import SliderCard from "../parts/SliderCard"
 import { Swiper,SwiperSlide } from "swiper/react"
 import "swiper/css"
 import { useEffect, useState } from "react"
+import { Autoplay } from 'swiper/modules'
+
 
 const Slider = () => {
   const [mounted, setMounted] = useState(false)
@@ -16,9 +18,15 @@ const Slider = () => {
       </div>
       <div className="px-10 max-w-6xl mx-auto">
         <Swiper
+          modules={[Autoplay]}
           spaceBetween={10}
           slidesPerView={4}
-          autoplay
+     
+          autoplay={{
+            delay: 1000,
+            disableOnInteraction: true,
+            pauseOnMouseEnter: true
+          }}
         >
           {sliderData.map(item => 
             <SwiperSlide>
