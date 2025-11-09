@@ -40,7 +40,7 @@ const ConsultForm = () => {
   return (
     <div>
       <h3 className="text-center text-xl font-bold mb-5" >فرم دریافت مشاوره</h3>
-      <p className="text-center text-muted-foreground mb-10 font-semibold">برای ارتقای بیزینس خود به دنبال فرصتی ناب هستید؟ فرم زیر را تکمیل کنید تا مشاوران ما به صورت کاملان رایگان شمارا راهنمایی کنند.</p>
+      <p className="text-center text-muted-foreground mb-10 font-semibold px-5">برای ارتقای بیزینس خود به دنبال فرصتی ناب هستید؟ فرم زیر را تکمیل کنید تا مشاوران ما به صورت کاملان رایگان شمارا راهنمایی کنند.</p>
 
       <form className="bg-card text-card-foreground border-border border p-10 m-10 rounded-lg max-w-7xl mx-auto mb-40"
         onSubmit={handleSubmit(onSubmit)}
@@ -89,7 +89,7 @@ const ConsultForm = () => {
             {errors.moreInfo && <Error>{errors.moreInfo.message}</Error>}
         </FormSection>
 
-        <Button variant="secondary" className="!px-30 rounded-xl mx-auto flex" loading={loading}>
+        <Button variant="secondary" className="sm:px-30! w-full sm:w-auto rounded-xl mx-auto flex" loading={loading}>
           ثبت درخواست
         </Button>
       </form>

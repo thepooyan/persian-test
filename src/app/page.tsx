@@ -8,7 +8,7 @@ const page = () => {
     <>
       <Hero/>
       <Slider/>
-      <div className="p-5">
+      <div className="sm:p-5 p-0">
         <ConsultForm/>
         <Faq/>
       </div>

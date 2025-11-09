@@ -9,7 +9,7 @@ const Hero = () => {
         <h1 className="text-xl font-bold">
 کمپین‌های بازاریابی و تبلیغاتی
         </h1>
-        <p className="text-justify">
+        <p className="text-justify max-w-xl">
 آیا به دنبال راهی مطمئن برای دیده شدن برندتان هستید؟ مشاوره رایگان ما به شما کمک می‌کند تا مسیر موفقیت را پیدا کنید. همین حالا قدم اول را بردارید!
         </p>
         <p className="text-muted-foreground text-sm font-bold">
