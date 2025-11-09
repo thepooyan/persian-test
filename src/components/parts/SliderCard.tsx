@@ -6,16 +6,16 @@ interface p {
 }
 const SliderCard = ({sliderItem}:p) => {
   return (
-    <div className="w-[282px] h-[226px] border-border border-1 rounded-md bg-card text-card-foreground
-      text-center flex flex-col justify-center items-center gap-2 p-5
+    <div className="w-[282px] h-[226px] border-border border rounded-md bg-card text-card-foreground
+      text-center flex flex-col justify-center items-center gap-2 p-5 text-xs
       ">
-      <Image src={`/icons/${sliderItem.icon}`} alt={sliderItem.title} width={40} height={40}
+      <Image src={`/icons/${sliderItem.icon}`} alt={sliderItem.title} width={47} height={47}
         className="mb-4"
       />
-      <h3 className="font-bold text-sm">
+      <h3 className="font-bold ">
         {sliderItem.title}
       </h3>
-      <p className="text-sm text-muted-foreground">
+      <p className=" text-muted-foreground">
         {sliderItem.desc}
       </p>
     </div>
