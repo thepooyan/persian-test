@@ -4,7 +4,7 @@ import Link from "next/link"
 
 const Hero = () => {
   return (
-    <div className="flex container mx-auto items-center max-w-5xl my-15">
+    <div className="flex flex-col-reverse text-center p-5 lg:flex-row container mx-auto items-center max-w-5xl my-15">
       <div className="space-y-5">
         <h1 className="text-xl font-bold">
 کمپین‌های بازاریابی و تبلیغاتی

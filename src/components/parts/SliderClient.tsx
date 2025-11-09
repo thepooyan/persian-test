@@ -25,6 +25,12 @@ const SliderClient = () => {
             nextEl: '.swiper-prev',
             prevEl: '.swiper-next'
           }}
+          breakpoints={{
+            320: { slidesPerView: 1 },
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+            1300: { slidesPerView: 4 },
+          }}
         >
           {sliderData.map(item => 
             <SwiperSlide>

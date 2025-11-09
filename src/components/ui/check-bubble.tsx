@@ -9,8 +9,8 @@ interface p {
 const CheckBubble = ({value, children, className, ...rest}:p) => {
   return (
     <label className={cn(
-      `bg-linear-to-r from-muted to-background border border-border w-max p-2 rounded-xl
-      text-xs font-bold basis-1/5
+      `bg-linear-to-r from-muted to-background border border-border p-2 rounded-xl
+      text-xs font-bold lg:basis-[calc((1/5*100%)-(2*var(--spacing)))] md:basis-[calc((1/3*100%)-(2*var(--spacing)))] sm:basis-1/1
       inline-flex gap-3 items-center cursor-pointer`,
       className
     )}>

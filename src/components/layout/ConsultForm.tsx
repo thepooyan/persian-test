@@ -47,7 +47,7 @@ const ConsultForm = () => {
         ref={formRef}
       >
 
-        <FormSection className="grid grid-cols-3 gap-3">
+        <FormSection className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           <label className="space-y-2">
             <p>
               نام و نام خانوادگی خود را وارد کنید
@@ -73,7 +73,7 @@ const ConsultForm = () => {
 
         <FormSection>
           <p>نوع سرویس(های) مورد نظر خود را انتخاب کنید. </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {servicesCheckboxData.map(s => <Fragment key={s.value}>
               <CheckBubble value={s.value}>
                 {s.name}
