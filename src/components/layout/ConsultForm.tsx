@@ -40,10 +40,10 @@ const ConsultForm = () => {
 
   return (
     <div>
-      <h3 className="text-center text-xl font-bold mb-5">فرم دریافت مشاوره</h3>
-      <p className="text-center text-accent-foreground mb-10 ">برای ارتقای بیزینس خود به دنبال فرصتی ناب هستید؟ فرم زیر را تکمیل کنید تا مشاوران ما به صورت کاملان رایگان شمارا راهنمایی کنند.</p>
+      <h3 className="text-center text-xl font-bold mb-5" >فرم دریافت مشاوره</h3>
+      <p className="text-center text-muted-foreground mb-10 font-semibold">برای ارتقای بیزینس خود به دنبال فرصتی ناب هستید؟ فرم زیر را تکمیل کنید تا مشاوران ما به صورت کاملان رایگان شمارا راهنمایی کنند.</p>
 
-      <form className="bg-card text-card-foreground border-border border-1 p-10 m-10 rounded "
+      <form className="bg-card text-card-foreground border-border border p-10 m-10 rounded-lg max-w-7xl mx-auto"
         onSubmit={handleSubmit(onSubmit)}
         ref={formRef}
       >
@@ -86,7 +86,7 @@ const ConsultForm = () => {
 
         <FormSection>
           <p>در مورد درخواست خود برای ما بنویسید.</p>
-          <Textarea placeholder="توضیحات (اختیاری)" className="bg-linear-to-r from-muted to-background border-border border-1 min-h-40"
+          <Textarea placeholder="توضیحات (اختیاری)" className="bg-linear-to-r from-muted to-background border-border border min-h-40 placeholder:text-muted-foreground/60"
             {...register("moreInfo")}/>
             {errors.moreInfo && <Error>{errors.moreInfo.message}</Error>}
         </FormSection>
@@ -100,7 +100,7 @@ const ConsultForm = () => {
 }
 
 const FormSection = ({children, className}:{children: ReactNode, className?: string}) => {
-  return <div className={cn("mb-10 space-y-5", className)}>
+  return <div className={cn("mb-10 space-y-5 text-sm", className)}>
     {children}
   </div>
 }
