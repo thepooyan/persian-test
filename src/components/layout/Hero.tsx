@@ -4,15 +4,15 @@ import Link from "next/link"
 
 const Hero = () => {
   return (
-    <div className="flex container mx-auto items-center">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold">
+    <div className="flex container mx-auto items-center max-w-5xl my-15">
+      <div className="space-y-5">
+        <h1 className="text-xl font-bold">
 کمپین‌های بازاریابی و تبلیغاتی
         </h1>
         <p className="text-justify">
 آیا به دنبال راهی مطمئن برای دیده شدن برندتان هستید؟ مشاوره رایگان ما به شما کمک می‌کند تا مسیر موفقیت را پیدا کنید. همین حالا قدم اول را بردارید!
         </p>
-        <p className="text-muted-foreground">
+        <p className="text-muted-foreground text-sm font-bold">
           جهت دریافت مشاوره رایگان با شماره‌ی زیر تماس بگیرید
         </p>
         <Button asChild>

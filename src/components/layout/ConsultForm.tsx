@@ -106,7 +106,7 @@ const FormSection = ({children, className}:{children: ReactNode, className?: str
 }
 
 const Error = ({children}:{children: ReactNode}) => {
-  return <span className="text-sm text-destructive font-bold">
+  return <span className="text-sm text-destructive ">
     {children}
   </span>
 }
