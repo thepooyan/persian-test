@@ -43,7 +43,7 @@ const ConsultForm = () => {
       <h3 className="text-center text-xl font-bold mb-5" >فرم دریافت مشاوره</h3>
       <p className="text-center text-muted-foreground mb-10 font-semibold">برای ارتقای بیزینس خود به دنبال فرصتی ناب هستید؟ فرم زیر را تکمیل کنید تا مشاوران ما به صورت کاملان رایگان شمارا راهنمایی کنند.</p>
 
-      <form className="bg-card text-card-foreground border-border border p-10 m-10 rounded-lg max-w-7xl mx-auto"
+      <form className="bg-card text-card-foreground border-border border p-10 m-10 rounded-lg max-w-7xl mx-auto mb-40"
         onSubmit={handleSubmit(onSubmit)}
         ref={formRef}
       >
@@ -53,21 +53,21 @@ const ConsultForm = () => {
             <p>
               نام و نام خانوادگی خود را وارد کنید
             </p>
-            <Input placeholder="نام و نام خانوادگی" icon={<User className="text-primary w-full"/>} {...register("name")}/>
+            <Input placeholder="نام و نام خانوادگی" icon={<User className="text-destructive w-full"/>} {...register("name")}/>
             {errors.name && <Error>{errors.name.message}</Error>}
           </label>
           <label className="space-y-2">
             <p>
               آدرس ایمیل خود را وارد کنید
             </p>
-            <Input placeholder="مثلا email@mail.com" icon={<Mail className="text-primary w-full"/>} {...register("email")}/>
+            <Input placeholder="مثلا email@mail.com" icon={<Mail className="text-destructive w-full"/>} {...register("email")}/>
             {errors.email && <Error>{errors.email.message}</Error>}
           </label>
           <label className="space-y-2">
             <p>
               شماره تماس خود را وارد کنید
             </p>
-            <Input placeholder="مثلا091212345678" icon={<Phone className="text-primary w-full"/>} {...register("phone")}/>
+            <Input placeholder="مثلا091212345678" icon={<Phone className="text-destructive w-full"/>} {...register("phone")}/>
             {errors.phone && <Error>{errors.phone.message}</Error>}
           </label>
         </FormSection>
@@ -91,7 +91,7 @@ const ConsultForm = () => {
             {errors.moreInfo && <Error>{errors.moreInfo.message}</Error>}
         </FormSection>
 
-        <Button variant="secondary" className="px-30 rounded-xl mx-auto flex" loading={loading}>
+        <Button variant="secondary" className="!px-30 rounded-xl mx-auto flex" loading={loading}>
           ثبت درخواست
         </Button>
       </form>

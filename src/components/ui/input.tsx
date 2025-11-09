@@ -13,8 +13,8 @@ function Input({ className, type, ...props }: React.ComponentProps<"input"> & p)
           type={type}
           data-slot="input"
           className={cn(
-            `file:text-foreground placeholder:text-muted-foreground/60 bg-linear-to-r from-muted to to-background selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input
-            h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-xs shadow-xs transition-[color,box-shadow]
+            `file:text-foreground placeholder:text-muted-foreground/60 rounded-xl bg-linear-to-r from-muted to to-background selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input
+            h-9 w-full min-w-0 border bg-transparent px-3 py-1 text-xs shadow-xs transition-[color,box-shadow]
             outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium
             disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50   `,
             "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
@@ -24,7 +24,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input"> & p)
           )}
           {...props}
         />
-        <div className="absolute top-1 w-5 right-2">
+        <div className="absolute top-0 bottom-0 flex items-center w-5 right-2">
           {props.icon && props.icon}
         </div>
       </div>

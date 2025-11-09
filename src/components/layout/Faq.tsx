@@ -4,12 +4,15 @@ import { AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordi
 
 const Faq = () => {
   return (
-    <div className="flex gap-5 max-w-3xl mx-auto mb-50 items-center">
+    <div className="flex gap-5 max-w-5xl mx-auto mb-50 items-center bg-card text-card-foreground border border-border rounded-xl p-10">
       <div className="basis-1/2">
-        <h3 className="text-xl font-bold">
-          FAQ
-          <br/>
-          سوالات متداولی که از ما می‌پرسید
+        <h3 className="text-3xl font-bold space-y-4 mb-4">
+          <p>
+            FAQ
+          </p>
+          <p className="text-muted-foreground text-xl">
+            سوالات متداولی که از ما می‌پرسید
+          </p>
         </h3>
         <p className="text-muted-foreground">
           سوالات متداولی که ممکن است نیاز شما نیز باشند در اینجا پاسخ داده شده اند:
