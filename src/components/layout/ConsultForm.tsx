@@ -16,7 +16,6 @@ const formSchema = z.object({
   email: z.email({message: "ایمیل صحیح نمیباشد"}),
   phone: z.string().length(11, {message: "شماره تلفن صحیح نمیباشد"})
   .regex(/^09(\d)+$/, {message: "شماره تلفن صحیح نمیباشد"}),
-  services: z.array(z.string()).min(1, {message: "لطفا حداقل یک مورد را انتخاب کنید"}),
   moreInfo: z.string()
 })
 
@@ -76,12 +75,11 @@ const ConsultForm = () => {
           <p>نوع سرویس(های) مورد نظر خود را انتخاب کنید. </p>
           <div className="flex gap-2">
             {servicesCheckboxData.map(s => <Fragment key={s.value}>
-              <CheckBubble value={s.value} {...register("services")}>
+              <CheckBubble value={s.value}>
                 {s.name}
               </CheckBubble>
             </Fragment>)}
           </div>
-          {errors.services && <Error>{errors.services.message}</Error>}
         </FormSection>
 
         <FormSection>

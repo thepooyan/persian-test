@@ -12,7 +12,7 @@ const Slider = () => {
         ">
         موانع رایج در دریافت خدمات تولید محتوا برای کسب‌وکارها
       </div>
-      <div className="px-10">
+      <div className="px-10 max-w-6xl mx-auto">
         <Swiper
           spaceBetween={10}
           slidesPerView={4}
